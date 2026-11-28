@@ -1,6 +1,10 @@
 (function(){
 "use strict";
 const CD=window.CherieData;
+/* shared.js đôi khi tải hỏng (máy chủ web trả 502): tự tải lại trang một lần */
+const TAI_LAI="cherie-web-tai-lai";
+if(!CD){let thu=false;try{if(!sessionStorage.getItem(TAI_LAI)){sessionStorage.setItem(TAI_LAI,"1");thu=true}}catch(e){}if(thu){setTimeout(()=>location.reload(),2500);return}}
+else{try{sessionStorage.removeItem(TAI_LAI)}catch(e){}}
 const db=CD.init({onChange:()=>{try{renderFilters();renderHero();renderInfo();renderReviews();renderTeaser();if(curView==="blog")renderBlog();if(curView==="post")openPost(curArg)}catch(e){}renderGrid();refreshOpen()},onStatus:()=>{}});
 const TODAY=CD.today();
 const COLOR={"Đỏ rượu":"#6E1630","Champagne":"#D9C3A0","Đen":"#1E1A1C","Hồng pastel":"#EBC3CF","Bạc":"#B9BCC2","Trắng":"#F4F1EC","Xanh navy":"#1F2E4F","Đỏ":"#B3202A","Xanh ngọc":"#2F7E73","Xanh lục":"#1F5A43","Ngà":"#EDE3CF","Xanh biển":"#3E7CA6","Tím nhạt":"#B9A3CF"};
